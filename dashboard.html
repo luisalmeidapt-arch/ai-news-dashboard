@@ -7,439 +7,463 @@
   <style>
     :root {
       --bg: #0f1117;
-      --bg-card: #1a1d2e;
-      --bg-card-hover: #1f2338;
-      --border: #2a2d45;
-      --accent-pt: #006600;
-      --accent-eu: #003399;
-      --accent-us: #b22234;
-      --accent-cn: #de2910;
-      --text-primary: #e8eaf6;
-      --text-secondary: #9ea3c0;
-      --text-link: #7986cb;
-      --text-link-hover: #9fa8da;
-      --tag-bg: #252847;
-      --header-bg: #131627;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #1f2235;
+      --border: #2a2d3e;
+      --accent: #6366f1;
+      --accent-soft: #818cf8;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --tag-pt: #10b981;
+      --tag-eu: #3b82f6;
+      --tag-us: #f59e0b;
+      --tag-cn: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
       font-size: 15px;
       line-height: 1.6;
       min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
     header {
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 24px 16px 20px;
       text-align: center;
+      padding: 40px 16px 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
     }
 
     header h1 {
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    header h1 span {
-      background: linear-gradient(135deg, #7986cb, #4fc3f7);
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
     }
 
     .update-time {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .update-time strong {
-      color: #7986cb;
+    .pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--tag-pt);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
     }
 
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 16px 40px;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .regions-grid {
       display: grid;
-      gap: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 28px;
     }
 
     .region-section {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
     .region-header {
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .region-flag {
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       line-height: 1;
     }
 
-    .region-name {
+    .region-title {
       font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #fff;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    .region-count {
+    .region-badge {
       margin-left: auto;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: var(--tag-bg);
-      padding: 2px 10px;
-      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
+    .badge-pt { background: rgba(16,185,129,0.15); color: var(--tag-pt); }
+    .badge-eu { background: rgba(59,130,246,0.15); color: var(--tag-eu); }
+    .badge-us { background: rgba(245,158,11,0.15); color: var(--tag-us); }
+    .badge-cn { background: rgba(239,68,68,0.15); color: var(--tag-cn); }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px 14px;
+    .news-list {
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      gap: 10px;
     }
 
-    .card:hover {
+    .news-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .news-card:hover {
       background: var(--bg-card-hover);
-      border-color: #3a3f60;
-      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
-    .card-region-pt { border-left: 3px solid var(--accent-pt); }
-    .card-region-eu { border-left: 3px solid var(--accent-eu); }
-    .card-region-us { border-left: 3px solid var(--accent-us); }
-    .card-region-cn { border-left: 3px solid var(--accent-cn); }
-
-    .card-title a {
-      color: var(--text-link);
+    .news-card a {
       text-decoration: none;
-      font-weight: 600;
+      color: inherit;
+      display: block;
+    }
+
+    .news-title {
       font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
       line-height: 1.4;
+      transition: color 0.15s;
     }
 
-    .card-title a:hover {
-      color: var(--text-link-hover);
-      text-decoration: underline;
+    .news-card:hover .news-title {
+      color: var(--accent-soft);
     }
 
-    .card-meta {
+    .news-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .card-source {
+    .news-source {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--tag-bg);
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    .card-date {
-      font-size: 0.72rem;
-      color: #676b8a;
+    .news-date {
+      font-size: 0.75rem;
+      color: var(--text-dim);
     }
 
-    .card-summary {
+    .news-summary {
       font-size: 0.85rem;
-      color: #b0b4cc;
+      color: var(--text-muted);
       line-height: 1.55;
     }
 
     footer {
       text-align: center;
-      padding: 20px 16px 32px;
+      margin-top: 48px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
-      color: var(--text-secondary);
+      color: var(--text-dim);
       font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
 
-    footer a {
-      color: var(--text-link);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
+    footer span {
+      color: var(--accent-soft);
+      font-weight: 500;
     }
 
     @media (max-width: 600px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      header { padding: 20px 16px; }
+      body { padding: 16px 12px 32px; }
+      header { padding: 28px 12px 24px; }
+      .news-card { padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>Dashboard: IA &amp; Transformação Digital</h1>
+      <p class="update-time">
+        <span class="pulse"></span>
+        Atualizado em 2 de dezembro de 2026 &mdash; Última pesquisa: 02/12/2026
+      </p>
+    </header>
 
-<header>
-  <h1>Dashboard: <span>IA &amp; Transformação Digital</span></h1>
-  <p class="update-time">Atualizado em <strong>1 de dezembro de 2026</strong></p>
-</header>
+    <div class="regions-grid">
 
-<main>
+      <!-- PORTUGAL -->
+      <section class="region-section">
+        <div class="region-header">
+          <span class="region-flag">🇵🇹</span>
+          <span class="region-title">Portugal</span>
+          <span class="region-badge badge-pt">PT</span>
+        </div>
+        <div class="news-list">
 
-  <!-- PORTUGAL -->
-  <section class="region-section">
-    <div class="region-header">
-      <span class="region-flag">🇵🇹</span>
-      <span class="region-name">Portugal</span>
-      <span class="region-count">4 artigos</span>
+          <div class="news-card">
+            <a href="https://digital.gov.pt/pt/documentos/resolucao-do-conselho-de-ministros-2-2026" target="_blank" rel="noopener">
+              <div class="news-title">Agenda Nacional de Inteligência Artificial (ANIA) 2026–2030 aprovada</div>
+              <div class="news-meta">
+                <span class="news-source">digital.gov.pt</span>
+                <span class="news-date">Jan 2026</span>
+              </div>
+              <p class="news-summary">O Conselho de Ministros aprovou a Resolução n.º 2/2026 que estabelece a Agenda Nacional de IA, com 32 iniciativas, investimento superior a 400 milhões de euros e 25 milhões dedicados à Administração Pública até 2030.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://portugal.gov.pt/gc25/comunicacao/comunicados/estrategia-digital-nacional-plano-de-acao-2026-2027" target="_blank" rel="noopener">
+              <div class="news-title">Estratégia Digital Nacional: Plano de Ação 2026–2027 lançado</div>
+              <div class="news-meta">
+                <span class="news-source">portugal.gov.pt</span>
+                <span class="news-date">2026</span>
+              </div>
+              <p class="news-summary">O governo lançou 20 ações e 72 projetos digitais organizados em seis pilares, incluindo a plataforma de licenciamento com IA "LicencIA", que visa reduzir drasticamente os prazos burocráticos.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://diariolusitano.pt/tecnologia/portugal-entra-numa-nova-fase-das-regras-para-a-inteligencia-artificial-o-que-muda-para-os-utilizadores" target="_blank" rel="noopener">
+              <div class="news-title">Portugal entra em nova fase das regras de IA: o que muda a partir de dezembro</div>
+              <div class="news-meta">
+                <span class="news-source">Diário Lusitano</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">A partir de 2 de dezembro de 2026, as obrigações de marcação de conteúdos gerados por IA tornam-se obrigatórias no mercado europeu, afetando diretamente empresas e utilizadores portugueses.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://www.netthings.pt/2026/09/revolucao-tech-2026-o-fim-das-apps-e.html" target="_blank" rel="noopener">
+              <div class="news-title">Revolução Tech 2026: o fim das apps e a ascensão dos agentes de IA em Portugal</div>
+              <div class="news-meta">
+                <span class="news-source">Netthings.pt</span>
+                <span class="news-date">Set 2026</span>
+              </div>
+              <p class="news-summary">Análise sobre como os agentes de IA estão a substituir aplicações tradicionais em Portugal, com empresas a adotarem soluções autónomas que executam tarefas complexas sem intervenção humana direta.</p>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- EUROPA -->
+      <section class="region-section">
+        <div class="region-header">
+          <span class="region-flag">🇪🇺</span>
+          <span class="region-title">Europa</span>
+          <span class="region-badge badge-eu">EU</span>
+        </div>
+        <div class="news-list">
+
+          <div class="news-card">
+            <a href="https://i6eal.de/en/newsroom/eu-ai-act-fines-up-to-35-million-from-2-december/" target="_blank" rel="noopener">
+              <div class="news-title">EU AI Act: multas de até €35 milhões entram em vigor a 2 de dezembro</div>
+              <div class="news-meta">
+                <span class="news-source">i6eal.de</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">A partir de hoje, 2 de dezembro de 2026, as novas proibições do EU AI Act tornam-se aplicáveis, com coimas que podem atingir €35 milhões ou 7% do volume de negócios global da empresa infratora.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://plugsky.com/news/eu-ai-act-december-2026-prohibitions-what-changes-2026" target="_blank" rel="noopener">
+              <div class="news-title">EU AI Act proíbe apps de "nudification" e geração de CSAM com IA</div>
+              <div class="news-meta">
+                <span class="news-source">plugsky.com</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">O Omnibus Digital acrescenta proibições explícitas a sistemas de IA que criem imagens íntimas realistas de pessoas identificáveis sem consentimento, bem como qualquer conteúdo de abuso sexual de menores gerado por IA.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://www.elan1.ai/insights/regulation-watch/eu-ai-act-2-december-2026" target="_blank" rel="noopener">
+              <div class="news-title">IA generativa: prazo de marcação de conteúdos termina hoje na UE</div>
+              <div class="news-meta">
+                <span class="news-source">elan1.ai</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">O período de graça para fornecedores de sistemas de IA generativa no mercado europeu antes de agosto de 2026 termina a 2 de dezembro — toda a produção de IA deve agora ser explicitamente marcada como tal.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://valystrum.com/blog/eu-ai-act-2-december-2026-what-the-delay-did-not-move" target="_blank" rel="noopener">
+              <div class="news-title">O que o atraso do AI Act não adiou: obrigações que permanecem para dezembro</div>
+              <div class="news-meta">
+                <span class="news-source">Valystrum</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">Apesar de alguns prazos para sistemas de alto risco terem sido movidos para 2027 e 2028, várias obrigações centrais do EU AI Act mantêm-se em vigor a partir de hoje, nomeadamente as relacionadas com transparência e proibições absolutas.</p>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- EUA -->
+      <section class="region-section">
+        <div class="region-header">
+          <span class="region-flag">🇺🇸</span>
+          <span class="region-title">Estados Unidos</span>
+          <span class="region-badge badge-us">USA</span>
+        </div>
+        <div class="news-list">
+
+          <div class="news-card">
+            <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/" target="_blank" rel="noopener">
+              <div class="news-title">Anthropic e OpenAI propõem autorregulação com limites ao desenvolvimento de IA</div>
+              <div class="news-meta">
+                <span class="news-source">The Neuron</span>
+                <span class="news-date">1 Dez 2026</span>
+              </div>
+              <p class="news-summary">Dario Amodei publicou um ensaio a defender limites regulatórios para o ritmo de desenvolvimento de IA, enquanto Sam Altman e Greg Brockman propõem caps de capacidade evolutivos — ambos os líderes convergem para a necessidade de supervisão do setor.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html" target="_blank" rel="noopener">
+              <div class="news-title">CEO da Nvidia Jensen Huang questionado no Congresso sobre alegado espião chinês</div>
+              <div class="news-meta">
+                <span class="news-source">Yahoo News / Senate</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">Jensen Huang afirmou não ter partilhado informações sensíveis com um alegado espião chinês, numa audição no Senado sobre segurança nacional e exportações de chips de IA. A Nvidia também anunciará nova exigência de software de monitorização para clientes não-americanos.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://bestproductivityresources.com/articles/ai-and-tech-news-1-december-2026" target="_blank" rel="noopener">
+              <div class="news-title">Google reverte política de treino de IA e dá mais controlo aos utilizadores</div>
+              <div class="news-meta">
+                <span class="news-source">Best Productivity Resources</span>
+                <span class="news-date">1 Dez 2026</span>
+              </div>
+              <p class="news-summary">A Google inverteu a sua política de treino de IA generativa com histórico de pesquisa, introduzindo um controlo separado que permite aos utilizadores manter o histórico de pesquisa sem que este seja usado para treinar modelos generativos.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://ccianet.org/news/2026/12/ccia-report-illustrates-expanding-state-artificial-intelligence-regulation-this-year/" target="_blank" rel="noopener">
+              <div class="news-title">Relatório CCIA: quase todos os estados americanos legislaram sobre IA em 2026</div>
+              <div class="news-meta">
+                <span class="news-source">CCIA</span>
+                <span class="news-date">Dez 2026</span>
+              </div>
+              <p class="news-summary">Um novo relatório da CCIA revela que praticamente todos os estados com sessão legislativa ativa em 2026 introduziram legislação de regulação de IA, marcando uma expansão sem precedentes da regulação estadual americana.</p>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CHINA -->
+      <section class="region-section">
+        <div class="region-header">
+          <span class="region-flag">🇨🇳</span>
+          <span class="region-title">China</span>
+          <span class="region-badge badge-cn">CN</span>
+        </div>
+        <div class="news-list">
+
+          <div class="news-card">
+            <a href="https://www.bloomberg.com/news/articles/2026-10-14/apple-prepares-to-debut-first-ai-features-in-china-in-december" target="_blank" rel="noopener">
+              <div class="news-title">Apple Intelligence chega à China em dezembro com iOS 27.3</div>
+              <div class="news-meta">
+                <span class="news-source">Bloomberg</span>
+                <span class="news-date">Out 2026</span>
+              </div>
+              <p class="news-summary">A Apple prepara o lançamento das primeiras funcionalidades de IA na China continental este mês, após um longo atraso regulatório. O rollout faz parte da atualização iOS 27.3 e marca a entrada oficial da Apple Intelligence no maior mercado de smartphones do mundo.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="http://en.people.cn/n3/2026/1201/c90000-20524997.html" target="_blank" rel="noopener">
+              <div class="news-title">IA na China: de projetos-piloto à aplicação massiva em setores industriais</div>
+              <div class="news-meta">
+                <span class="news-source">People's Daily</span>
+                <span class="news-date">1 Dez 2026</span>
+              </div>
+              <p class="news-summary">Segundo a Xinhua, a IA na China transitou de fase piloto para implementação abrangente em manufatura, logística, agricultura e mineração, sinalizando maturidade tecnológica e comprometimento do governo com a adoção em larga escala.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://en.wikipedia.org/wiki/Z.ai" target="_blank" rel="noopener">
+              <div class="news-title">Zhipu AI (Z.ai) consolidada como gigante com valor de US$62 mil milhões</div>
+              <div class="news-meta">
+                <span class="news-source">Wikipedia / Reuters</span>
+                <span class="news-date">Ago 2026</span>
+              </div>
+              <p class="news-summary">A Zhipu AI, listada em Hong Kong em janeiro de 2026, atingiu uma capitalização de mercado de aproximadamente US$62 mil milhões em agosto, tornando-se um dos maiores players de IA fora dos EUA. O modelo GLM-5.3 foi lançado em agosto de 2026.</p>
+            </a>
+          </div>
+
+          <div class="news-card">
+            <a href="https://aitoolly.com/ai-news/2026-12-02" target="_blank" rel="noopener">
+              <div class="news-title">Conferências de IA na China marcam agenda de dezembro com foco em aplicações</div>
+              <div class="news-meta">
+                <span class="news-source">AI Toolly</span>
+                <span class="news-date">2 Dez 2026</span>
+              </div>
+              <p class="news-summary">Dezembro traz à China uma vaga de conferências de IA, incluindo a China Artificial Intelligence Conference em Chengdu (5–6 dez.) e um encontro IEEE de computação e comunicações (11–14 dez.), refletindo o dinamismo do ecossistema de investigação chinês.</p>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
     </div>
-    <div class="cards-grid">
 
-      <div class="card card-region-pt">
-        <div class="card-title">
-          <a href="https://tek.sapo.pt/noticias/negocios/artigos/portugal-perde-terreno-no-ranking-digital-e-de-inteligencia-artificial/" target="_blank" rel="noopener">Portugal perde terreno no ranking IMD Digital e de IA 2026</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">TEK / Sapo</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">Portugal caiu para o 39.º lugar entre 70 economias no ranking IMD World Digital and AI 2026, quatro posições abaixo do ano anterior. O relatório aponta que, apesar da capacidade tecnológica, falta agilidade para converter em produtividade e competitividade.</p>
+    <footer>
+      <div>Atualizado automaticamente por <span>Claude</span></div>
+      <div style="color: var(--text-dim); font-size: 0.75rem; margin-top: 2px;">
+        Fontes: portugal.gov.pt · digital.gov.pt · europa.eu · theneuron.ai · bloomberg.com · people.cn
       </div>
-
-      <div class="card card-region-pt">
-        <div class="card-title">
-          <a href="https://portugal.gov.pt/gc25/comunicacao/comunicados/agenda-nacional-de-inteligencia-artificial-ania-" target="_blank" rel="noopener">Portugal lança Agenda Nacional de Inteligência Artificial com investimento de 400M€</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Governo de Portugal</span>
-          <span class="card-date">2026</span>
-        </div>
-        <p class="card-summary">A Agenda Nacional de Inteligência Artificial (ANIA) foi aprovada pelo Conselho de Ministros, contemplando mais de 400 milhões de euros para acelerar a adoção nas PME, bolsas de doutoramento em IA e formação acelerada na administração pública.</p>
-      </div>
-
-      <div class="card card-region-pt">
-        <div class="card-title">
-          <a href="https://www.publico.pt/2026/06/22/enter/noticia/portugal-juntase-espanha-turquia-criar-fabrica-inteligencia-artificial-2179071" target="_blank" rel="noopener">Portugal junta-se a Espanha e Turquia para criar fábrica de IA com MareNostrum 5</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Público</span>
-          <span class="card-date">Jun 2026</span>
-        </div>
-        <p class="card-summary">Portugal integra o consórcio ibérico-mediterrânico ligado ao supercomputador MareNostrum 5, em Barcelona, que vai acolher uma fábrica de inteligência artificial europeia, reforçando a posição do país na infraestrutura digital da UE.</p>
-      </div>
-
-      <div class="card card-region-pt">
-        <div class="card-title">
-          <a href="https://portugal.gov.pt/gc25/comunicacao/noticias/portugal-reafirma-ambicao-de-liderar-a-transformacao-digital-europeia" target="_blank" rel="noopener">Portugal candidata-se a gigafábricas de IA europeias com investimento de 16 mil milhões</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Governo de Portugal</span>
-          <span class="card-date">2026</span>
-        </div>
-        <p class="card-summary">O Governo português apresentou candidaturas para acolher gigafábricas de IA europeias, num investimento superior a 16 mil milhões de euros, reafirmando a ambição do país de liderar a transformação digital no espaço europeu.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EUROPA -->
-  <section class="region-section">
-    <div class="region-header">
-      <span class="region-flag">🇪🇺</span>
-      <span class="region-name">Europa</span>
-      <span class="region-count">4 artigos</span>
-    </div>
-    <div class="cards-grid">
-
-      <div class="card card-region-eu">
-        <div class="card-title">
-          <a href="https://www.elan1.ai/insights/regulation-watch/eu-ai-act-2-december-2026" target="_blank" rel="noopener">EU AI Act: novas proibições e obrigações entram em vigor a 2 de dezembro de 2026</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">elan1.ai</span>
-          <span class="card-date">Dez 2026</span>
-        </div>
-        <p class="card-summary">A partir de 2 de dezembro de 2026 entram em vigor novas proibições do Regulamento Europeu de IA, incluindo a proibição de ferramentas de IA que geram imagens íntimas não consentidas e material de abuso sexual infantil, bem como requisitos de marcação para sistemas de IA generativa.</p>
-      </div>
-
-      <div class="card card-region-eu">
-        <div class="card-title">
-          <a href="https://i6eal.de/en/newsroom/eu-ai-act-fines-up-to-35-million-from-2-december/" target="_blank" rel="noopener">Multas de até €35 milhões pelo EU AI Act entram em vigor em dezembro de 2026</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">i6eal.de</span>
-          <span class="card-date">Dez 2026</span>
-        </div>
-        <p class="card-summary">As coimas pelo incumprimento do Regulamento Europeu de Inteligência Artificial podem chegar a €35 milhões ou 7% do volume de negócios mundial anual. As sanções aplicam-se a partir de 2 de dezembro de 2026 para as novas proibições.</p>
-      </div>
-
-      <div class="card card-region-eu">
-        <div class="card-title">
-          <a href="https://www.planetcrust.com/eu-ai-act-delay-what-still-applies/" target="_blank" rel="noopener">Digital Omnibus adia regras de alto risco do EU AI Act para 2027 e 2028</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">PlanetCrust</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">O pacote Digital Omnibus adiou as obrigações de alto risco do Anexo III para 2 de dezembro de 2027 e do Anexo I para 2 de agosto de 2028, aliviando a pressão imediata sobre as empresas enquanto as proibições fundamentais mantêm os seus prazos.</p>
-      </div>
-
-      <div class="card card-region-eu">
-        <div class="card-title">
-          <a href="https://en.wikipedia.org/wiki/European_Artificial_Intelligence_Office" target="_blank" rel="noopener">Escritório Europeu de IA intensifica supervisão de modelos de propósito geral</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Wikipedia / EU AI Office</span>
-          <span class="card-date">2026</span>
-        </div>
-        <p class="card-summary">O Escritório Europeu de Inteligência Artificial (EU AI Office) reforça a sua missão de supervisão e execução das obrigações para fornecedores de modelos de IA de propósito geral (GPAI), posicionando-se como a autoridade central de regulação da IA na Europa.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EUA -->
-  <section class="region-section">
-    <div class="region-header">
-      <span class="region-flag">🇺🇸</span>
-      <span class="region-name">EUA</span>
-      <span class="region-count">4 artigos</span>
-    </div>
-    <div class="cards-grid">
-
-      <div class="card card-region-us">
-        <div class="card-title">
-          <a href="https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful" target="_blank" rel="noopener">Apple firma acordos com editoras de notícias para melhorar a Siri com IA</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">TechCrunch</span>
-          <span class="card-date">30 Nov 2026</span>
-        </div>
-        <p class="card-summary">A Apple anunciou parcerias com editoras de notícias para fornecer à Siri respostas mais atualizadas baseadas em IA. Os acordos surgem enquanto outros gigantes tecnológicos enfrentam processos judiciais por uso de conteúdo protegido por direitos de autor no treino de modelos de linguagem.</p>
-      </div>
-
-      <div class="card card-region-us">
-        <div class="card-title">
-          <a href="https://www.foxnews.com/tech/ai-newsletter-trump-forces-big-tech-pay-ai-power.amp" target="_blank" rel="noopener">Trump convoca Big Tech para cimeira sobre custos de energia dos data centers de IA</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Fox News</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">O Presidente Trump reuniu os principais líderes da tecnologia na Casa Branca para uma cimeira focada nos elevados custos de eletricidade associados aos data centers de inteligência artificial, sinalizando que as grandes empresas devem contribuir para financiar a infraestrutura energética necessária.</p>
-      </div>
-
-      <div class="card card-region-us">
-        <div class="card-title">
-          <a href="https://www.cnn.com/business/tech/ai-news-artificial-intelligence-updates" target="_blank" rel="noopener">Nvidia em turbulência após saída do CEO Jensen Huang; Congresso pondera controlos de chips</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">CNN Business</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">A Nvidia atravessa um momento de instabilidade com o CFO a assumir a liderança interina após a saída de Jensen Huang. O Congresso americano estuda controlos de exportação de semicondutores em resposta às polémicas em torno do gigante dos chips de IA.</p>
-      </div>
-
-      <div class="card card-region-us">
-        <div class="card-title">
-          <a href="https://www.nbcnews.com/artificial-intelligence" target="_blank" rel="noopener">IPO da Anthropic regista subida de 17%; OpenAI discute normas de segurança comuns com concorrentes</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">NBC News</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">A Anthropic protagonizou um IPO histórico com as ações a subirem 17% na estreia. Em paralelo, a OpenAI afirma estar a discutir padrões de segurança partilhados com a Anthropic e a Google, embora nenhum organismo ou calendário tenha sido anunciado.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CHINA -->
-  <section class="region-section">
-    <div class="region-header">
-      <span class="region-flag">🇨🇳</span>
-      <span class="region-name">China</span>
-      <span class="region-count">4 artigos</span>
-    </div>
-    <div class="cards-grid">
-
-      <div class="card card-region-cn">
-        <div class="card-title">
-          <a href="https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html" target="_blank" rel="noopener">EUA fecham brecha de chips Nvidia — China aposta no hardware doméstico para a IA</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">CNBC</span>
-          <span class="card-date">30 Nov 2026</span>
-        </div>
-        <p class="card-summary">Uma nova regra do Departamento de Comércio dos EUA visa impedir empresas chinesas de aceder a chips Nvidia em data centers fora da China, eliminando a principal alternativa que os laboratórios de IA chineses usavam para contornar as restrições de exportação.</p>
-      </div>
-
-      <div class="card card-region-cn">
-        <div class="card-title">
-          <a href="https://www.huaweicentral.com/china-trains-another-ai-model-on-8192-huawei-chips/" target="_blank" rel="noopener">China Mobile lança Xing4.1 com 285 mil milhões de parâmetros, treinado exclusivamente em chips Huawei</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Huawei Central</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">A China Mobile apresentou o Xing4.1, um modelo de linguagem aberto com 285 mil milhões de parâmetros e janela de contexto de um milhão de tokens, desenvolvido exclusivamente com 8.192 chips Huawei Ascend 910C e o framework MindSpore, sem qualquer hardware ocidental.</p>
-      </div>
-
-      <div class="card card-region-cn">
-        <div class="card-title">
-          <a href="https://cnbcafrica.com/2026/china-u-s-ai-gap-could-widen-as-washington-cracks-down-on-chip-access" target="_blank" rel="noopener">Distância entre China e EUA na IA pode aumentar com restrições de acesso a chips</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">CNBC Africa</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">Z.AI atrasou o seu próximo modelo flagship e a Moonshot prevê ciclos de desenvolvimento mais longos após as novas restrições de chips dos EUA. Analistas alertam que o fosso tecnológico entre a China e os EUA pode alarga-se caso os laboratórios chineses não consigam encontrar alternativas ao hardware Nvidia.</p>
-      </div>
-
-      <div class="card card-region-cn">
-        <div class="card-title">
-          <a href="https://www.feedzop.com/en-us/news/business-and-economy/chinas-ai-pivot-efficiency-over-cutting-edge-chips" target="_blank" rel="noopener">China pivota para "Physical AI": aposta em robótica e manufatura em resposta às sanções de chips</a>
-        </div>
-        <div class="card-meta">
-          <span class="card-source">Feedzop / Morgan Stanley</span>
-          <span class="card-date">Nov 2026</span>
-        </div>
-        <p class="card-summary">Analistas do Morgan Stanley preveem que as políticas chinesas vão enfatizar o "Physical AI" aplicado a fábricas, robótica e logística, numa estratégia de eficiência que contorna a dependência de chips de ponta para compensar as restrições de exportação impostas pelos EUA.</p>
-      </div>
-
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <p>Atualizado automaticamente por Claude &mdash; <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></p>
-  <p style="margin-top:4px;color:#555875;font-size:0.74rem;">Fontes: TechCrunch, CNBC, Fox News, CNN, NBC News, Público, Governo de Portugal, EU AI Office &amp; outros</p>
-</footer>
-
+    </footer>
+  </div>
 </body>
 </html>
