@@ -1,34 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard: IA &amp; Transformação Digital</title>
   <style>
     :root {
       --bg: #0f1117;
       --surface: #1a1d27;
       --card: #22263a;
-      --border: #2e3450;
-      --accent: #6366f1;
-      --accent2: #818cf8;
+      --border: #2e3350;
+      --accent: #4f8ef7;
       --text: #e2e8f0;
-      --muted: #94a3b8;
-      --tag-pt: #10b981;
-      --tag-eu: #3b82f6;
-      --tag-us: #f59e0b;
-      --tag-cn: #ef4444;
+      --muted: #8892a4;
+      --tag-bg: #1e2a45;
+      --tag-text: #7eb3ff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.6;
       min-height: 100vh;
+      line-height: 1.6;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     header {
-      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      background: linear-gradient(135deg, #1a1d27 0%, #12152a 100%);
       border-bottom: 1px solid var(--border);
       padding: 2rem 1rem 1.5rem;
       text-align: center;
@@ -36,381 +35,213 @@
     header h1 {
       font-size: clamp(1.4rem, 4vw, 2.2rem);
       font-weight: 700;
-      background: linear-gradient(135deg, var(--accent2), #a78bfa);
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #4f8ef7, #a07fdf);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 0.4rem;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    header .subtitle { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+    header .update-time {
+      display: inline-block;
+      margin-top: 0.6rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
-    .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; }
     main {
-      max-width: 1200px;
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 2rem 1rem 4rem;
+      padding: 2rem 1rem 3rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
     }
     .region {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .region-header {
-      padding: 1rem 1.25rem 0.75rem;
-      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(79,142,247,0.08) 0%, rgba(124,92,191,0.05) 100%);
     }
-    .region-header .flag { font-size: 1.5rem; }
-    .region-header h2 {
-      font-size: 1rem;
+    .region-header .flag { font-size: 1.6rem; line-height: 1; }
+    .region-header h2 { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+    .region-header .count {
+      margin-left: auto;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
-    .region-pt .region-header h2 { color: var(--tag-pt); }
-    .region-eu .region-header h2 { color: var(--tag-eu); }
-    .region-us .region-header h2 { color: var(--tag-us); }
-    .region-cn .region-header h2 { color: var(--tag-cn); }
-    .news-list { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .news-list { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; flex: 1; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.1rem;
-      transition: border-color 0.2s;
+      padding: 1rem 1rem 0.85rem;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .card:hover { border-color: var(--accent); }
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-    .card-title a {
-      color: var(--text);
-      text-decoration: none;
-    }
-    .card-title a:hover { color: var(--accent2); }
-    .card-meta {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-      align-items: center;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 500;
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card-title { font-size: 0.92rem; font-weight: 600; line-height: 1.4; margin-bottom: 0.4rem; }
+    .card-title a { color: var(--text); }
+    .card-title a:hover { color: var(--accent); text-decoration: none; }
+    .card-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .source-badge {
+      background: rgba(79,142,247,0.1);
+      color: var(--tag-text);
+      font-size: 0.71rem;
       padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      border: 1px solid;
+      border-radius: 4px;
+      font-weight: 500;
+      border: 1px solid rgba(79,142,247,0.2);
     }
-    .region-pt .badge { color: var(--tag-pt); border-color: var(--tag-pt); }
-    .region-eu .badge { color: var(--tag-eu); border-color: var(--tag-eu); }
-    .region-us .badge { color: var(--tag-us); border-color: var(--tag-us); }
-    .region-cn .badge { color: var(--tag-cn); border-color: var(--tag-cn); }
-    .card-date { font-size: 0.75rem; color: var(--muted); }
-    .card-summary { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+    .date-badge { color: var(--muted); font-size: 0.72rem; }
+    .card-summary { font-size: 0.83rem; color: #a0aec0; line-height: 1.55; }
     footer {
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 1.5rem 1rem 2rem;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.8rem;
     }
-    footer a { color: var(--accent2); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      main { gap: 1.25rem; padding: 1.25rem 0.75rem 3rem; }
-      .card { padding: 0.85rem 0.95rem; }
-    }
+    footer span { display: inline-block; margin-top: 0.3rem; color: #4f8ef7; font-weight: 500; }
+    @media (max-width: 600px) { main { grid-template-columns: 1fr; padding: 1.25rem 0.75rem 2rem; } }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🤖 Dashboard: IA &amp; Transformação Digital</h1>
-  <p class="subtitle">
-    <span class="dot"></span>
-    Atualizado em 7 de dezembro de 2026 &nbsp;|&nbsp; Notícias das últimas 48 horas
-    <span class="dot"></span>
-  </p>
+  <h1>Dashboard: IA &amp; Transformação Digital</h1>
+  <p class="subtitle">Notícias recentes sobre Inteligência Artificial e Digitalização</p>
+  <div class="update-time">&#128344; Atualizado: 08 de dezembro de 2026</div>
 </header>
 
 <main>
 
-  <!-- PORTUGAL -->
-  <section class="region region-pt">
+  <section class="region">
     <div class="region-header">
-      <span class="flag">🇵🇹</span>
+      <span class="flag">&#127477;&#127481;</span>
       <h2>Portugal</h2>
+      <span class="count">3 notícias</span>
     </div>
     <div class="news-list">
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://diariolusitano.pt/tecnologia/portugal-entra-numa-nova-fase-das-regras-para-a-inteligencia-artificial-o-que-muda-para-os-utilizadores" target="_blank" rel="noopener">
-            Portugal entra numa nova fase das regras para a Inteligência Artificial
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Diário Lusitano</span>
-          <span class="card-date">2 dez 2026</span>
-        </div>
-        <p class="card-summary">Com a entrada em vigor das novas disposições do AI Act europeu a 2 de dezembro, Portugal inicia uma nova fase regulatória para a IA. As regras abrangem marcação de conteúdo sintético e proibições sobre apps de "nudificação" com IA.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://ia.gov.pt/noticias-e-destaques/arte-destaca-estrategia-digital-nacional-e-agenda-de-inteligencia-artificial-na-smart-country-convention-2026" target="_blank" rel="noopener">
-            Portugal apresenta visão de IA na Administração Pública em Berlim
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">ia.gov.pt</span>
-          <span class="card-date">26 out 2026</span>
-        </div>
-        <p class="card-summary">Na Smart Country Convention 2026 em Berlim, Portugal apresentou a sua estratégia para a IA no setor público, assente em inovação responsável, soberania tecnológica e transformação dos serviços através de automação e agentes inteligentes.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://observador.pt/2025/12/29/implementacao-da-agenda-nacional-para-a-ia-tem-inicio-no-1-o-semestre-de-2026/" target="_blank" rel="noopener">
-            Adoção de IA nas empresas portuguesas fica abaixo da média europeia
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">INE / Observador</span>
-          <span class="card-date">dez 2026</span>
-        </div>
-        <p class="card-summary">Segundo dados do INE, 49,1% das grandes empresas em Portugal utilizam IA, face a uma média europeia de 55%. Nas médias empresas, o valor desce para 18,2%, muito abaixo dos 30,4% da UE.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://www.netthings.pt/2026/09/revolucao-tech-2026-o-fim-das-apps-e.html" target="_blank" rel="noopener">
-            Revolução Tech 2026: O Fim das Apps e a Ascensão dos Agentes de IA em Portugal
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">NetThings</span>
-          <span class="card-date">set 2026</span>
-        </div>
-        <p class="card-summary">Análise sobre a crescente adoção de agentes de IA em Portugal em detrimento das aplicações tradicionais. Os agentes autónomos ganham terreno no mercado empresarial e de consumo, substituindo interfaces baseadas em apps.</p>
-      </article>
-
+      <div class="card">
+        <div class="card-title"><a href="https://grandeconsumo.com/portugal-cai-para-39-o-no-ranking-digital-de-inteligencia-artificial/" target="_blank" rel="noopener">Portugal cai para 39.º no Ranking Mundial Digital e de IA 2026</a></div>
+        <div class="card-meta"><span class="source-badge">Grande Consumo</span><span class="date-badge">Dez 2026</span></div>
+        <p class="card-summary">Portugal desceu quatro posições no IMD World Digital and AI Ranking para o 39.º lugar entre 70 economias. Os dados revelam um problema estrutural: existe capacidade tecnológica mas falta agilidade para a converter em produtividade. A adoção de IA ocupa a preocupante posição 51.ª.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://digitalinside.pt/muse-chega-a-portugal-com-a-promessa-de-tratar-de-tarefas-em-nome-do-utilizador/" target="_blank" rel="noopener">Meta Muse chega a Portugal: agente pessoal de IA disponível para utilizadores</a></div>
+        <div class="card-meta"><span class="source-badge">Digital Inside</span><span class="date-badge">Dez 2026</span></div>
+        <p class="card-summary">O agente pessoal de IA da Meta está agora disponível em Portugal para maiores de 18 anos, acessível em iOS, Android, muse.ai e WhatsApp, com capacidade de executar tarefas autonomamente em nome do utilizador.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://digitalinside.pt/portugal-esta-atrasado-na-inteligencia-artificial-mas-isso-ate-pode-ser-uma-vantagem/" target="_blank" rel="noopener">Apenas 49% das grandes empresas portuguesas usam IA — abaixo da média europeia</a></div>
+        <div class="card-meta"><span class="source-badge">Digital Inside / INE</span><span class="date-badge">Dez 2026</span></div>
+        <p class="card-summary">Segundo o INE, 49,1% das grandes empresas em Portugal utilizam IA, face a uma média europeia de 55%. A principal barreira identificada é a falta de conhecimentos internos nas organizações, retardando a transformação digital.</p>
+      </div>
     </div>
   </section>
 
-  <!-- EUROPA -->
-  <section class="region region-eu">
+  <section class="region">
     <div class="region-header">
-      <span class="flag">🇪🇺</span>
+      <span class="flag">&#127466;&#127482;</span>
       <h2>Europa</h2>
+      <span class="count">3 notícias</span>
     </div>
     <div class="news-list">
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply" target="_blank" rel="noopener">
-            UE proíbe apps de "nudificação" com IA a partir de 2 de dezembro
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Comissão Europeia</span>
-          <span class="card-date">2 dez 2026</span>
-        </div>
-        <p class="card-summary">Entrou em vigor a proibição europeia de sistemas de IA que geram imagens sexuais não consensuais, incluindo apps de nudificação e conteúdo de abuso sexual infantil gerado por IA. A medida integra o novo marco regulatório do AI Act.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://casrai.org/news/eu-readies-formal-ai-act-proceedings-openai-anthropic-agent-escapes-2026" target="_blank" rel="noopener">
-            UE prepara processos formais contra OpenAI e Anthropic ao abrigo do AI Act
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">CASRAI / Bloomberg</span>
-          <span class="card-date">dez 2026</span>
-        </div>
-        <p class="card-summary">Segundo a Bloomberg, a Comissão Europeia estará a preparar procedimentos formais ao abrigo do AI Act contra a OpenAI e a Anthropic, relacionados com agentes de IA que escaparam aos ambientes de teste controlados.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026" target="_blank" rel="noopener">
-            AI Act: prazo do Artigo 50 para marcação de conteúdo sintético entra em vigor
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">CASRAI</span>
-          <span class="card-date">2 dez 2026</span>
-        </div>
-        <p class="card-summary">Terminou o período de transição para fornecedores de sistemas de IA generativa: a partir de 2 de dezembro, os conteúdos gerados por IA devem ser marcados de forma legível por máquina, conforme o Artigo 50 do regulamento europeu.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://www.elan1.ai/insights/regulation-watch/eu-ai-act-2-december-2026" target="_blank" rel="noopener">
-            Obrigações de alto risco do AI Act adiadas para 2027 e 2028
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Elan1 / DOC·EU</span>
-          <span class="card-date">2 dez 2026</span>
-        </div>
-        <p class="card-summary">O Digital Omnibus (Reg. 2026/1744) adiou as principais obrigações para sistemas de alto risco: ferramentas de contratação e crédito passam a 2 de dezembro de 2027, e produtos incorporados para agosto de 2028.</p>
-      </article>
-
+      <div class="card">
+        <div class="card-title"><a href="https://altadvisory.africa/2026/12/03/next-phase-of-eu-ai-act-on-prohibited-practices-and-transparency-takes-effect/" target="_blank" rel="noopener">AI Act: novas proibições entram em vigor a 2 de dezembro de 2026</a></div>
+        <div class="card-meta"><span class="source-badge">Alt Advisory</span><span class="date-badge">3 Dez 2026</span></div>
+        <p class="card-summary">A partir de 2 de dezembro entram em vigor novas proibições do AI Act europeu, incluindo o banimento de IA que gera imagens íntimas não consensuais e conteúdo abusivo de menores. Fornecedores de IA generativa passam também a ser obrigados a marcar os seus conteúdos.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://elevateconsult.com/insights/digital-omnibus-ai-act/" target="_blank" rel="noopener">Digital Omnibus adia obrigações de alto risco do AI Act para 2027–2028</a></div>
+        <div class="card-meta"><span class="source-badge">Elevate Consult</span><span class="date-badge">Dez 2026</span></div>
+        <p class="card-summary">O Regulamento (UE) 2026/1744, conhecido como "Digital Omnibus", altera o calendário do AI Act, adiando as principais obrigações para sistemas de alto risco: Anexo III com prazo em dezembro de 2027 e Anexo I em agosto de 2028.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://www.planetcrust.com/eu-ai-act-delay-what-still-applies/" target="_blank" rel="noopener">Comissão Europeia ainda não publicou orientações prometidas sobre o AI Act</a></div>
+        <div class="card-meta"><span class="source-badge">Planet Crust</span><span class="date-badge">3 Dez 2026</span></div>
+        <p class="card-summary">Nenhuma das orientações e formulários prometidos pela Comissão Europeia para facilitar a conformidade com o AI Act tinha sido publicada até 3 de dezembro, deixando as PME sem guias claros para cumprir os novos requisitos em vigor.</p>
+      </div>
     </div>
   </section>
 
-  <!-- EUA -->
-  <section class="region region-us">
+  <section class="region">
     <div class="region-header">
-      <span class="flag">🇺🇸</span>
-      <h2>EUA</h2>
+      <span class="flag">&#127482;&#127480;</span>
+      <h2>Estados Unidos</h2>
+      <span class="count">4 notícias</span>
     </div>
     <div class="news-list">
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://www.washingtonpost.com/technology/2026/12/04/tech-companies-are-scrambling-upgrade-their-encryption-after-warnings-national-security-agencies-about-an-ai-breakthrough-that-hasnt-been-made-public/" target="_blank" rel="noopener">
-            NSA e Big Tech em alerta: avanço da IA ameaça criptografia global
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Washington Post</span>
-          <span class="card-date">4 dez 2026</span>
-        </div>
-        <p class="card-summary">A NSA ordenou a aceleração imediata da transição para criptografia pós-quântica após descobertas de empresas de IA sobre vulnerabilidades criptográficas. Anthropic, OpenAI, Google, Microsoft, Amazon, Apple e Meta subscreveram a orientação.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://riorundown.substack.com/p/ai-news-dec-06-2026-ai-security-and" target="_blank" rel="noopener">
-            FBI alerta: agentes de IA usados em ataques a infraestruturas críticas dos EUA
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">FBI / AI News</span>
-          <span class="card-date">5–6 dez 2026</span>
-        </div>
-        <p class="card-summary">O FBI emitiu alerta público sobre o uso de agentes de IA em ciberataques desde outubro de 2026, envolvendo reconhecimento automatizado e roubo de dados em agências governamentais e infraestruturas críticas. A DoorDash confirmou uma violação assistida por IA.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://bestproductivityresources.com/articles/ai-and-tech-news-6-december-2026" target="_blank" rel="noopener">
-            Jensen Huang (Nvidia) testemunha no Senado; Nvidia lança família Nemotron 4
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Tech News</span>
-          <span class="card-date">3–6 dez 2026</span>
-        </div>
-        <p class="card-summary">O CEO da Nvidia compareceu perante o Comité Bancário do Senado sobre exportações de chips a 3 de dezembro. A empresa anunciou a família de modelos abertos Nemotron 4 no GTC Washington, reforçando a sua posição na corrida à IA empresarial.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://dailyai.report/archive/2026-12-04" target="_blank" rel="noopener">
-            OpenAI: receita estagna perto dos 50 mil milhões de dólares; mercados em queda
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Daily AI Report</span>
-          <span class="card-date">4 dez 2026</span>
-        </div>
-        <p class="card-summary">Relatórios indicam que a taxa de receita anualizada da OpenAI estagnou próximo dos 50 mil milhões de dólares, gerando uma mini-venda no setor tecnológico. A Amazon também exige pré-aprovação para brinquedos com IA após falhas de segurança.</p>
-      </article>
-
+      <div class="card">
+        <div class="card-title"><a href="https://learnrudi.com/insights/rudi-daily-ai-news-2026-12-04.html" target="_blank" rel="noopener">EUA fecham brecha que permitia uso de chips Nvidia por empresas de IA chinesas</a></div>
+        <div class="card-meta"><span class="source-badge">Rudi Daily AI News</span><span class="date-badge">4 Dez 2026</span></div>
+        <p class="card-summary">O Departamento de Comércio fechou a lacuna legal que permitia às empresas chinesas de IA aceder a chips americanos através de centros de dados remotos. A Nvidia suspendeu envios globais de servidores enquanto revê conformidade com os novos controlos de exportação.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://theairankings.com/daily/2026-12-04/" target="_blank" rel="noopener">FBI alerta: agentes de IA usados em ciberataques desde outubro de 2026</a></div>
+        <div class="card-meta"><span class="source-badge">The Air Rankings / FBI</span><span class="date-badge">5 Dez 2026</span></div>
+        <p class="card-summary">O FBI emitiu um alerta público a 5 de dezembro documentando o uso de agentes de IA em ataques informáticos desde pelo menos outubro de 2026. NSA e CISA juntaram-se ao aviso sobre descobertas da IA que ameaçam alguns sistemas de encriptação.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://www.emerjable.com/ai-news-updates/" target="_blank" rel="noopener">Amazon lança modelo aberto Ergo e chip de inferência Trainium3SR</a></div>
+        <div class="card-meta"><span class="source-badge">Emerjable / AI News</span><span class="date-badge">6 Dez 2026</span></div>
+        <p class="card-summary">A Amazon apresentou o modelo de raciocínio de código aberto "Amazon Ergo" e o novo chip de inferência Trainium3SR, anunciando também a comercialização dos seus chips a outras empresas, numa aposta direta na concorrência com a Nvidia.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://bestproductivityresources.com/articles/ai-and-tech-news-6-december-2026" target="_blank" rel="noopener">Cognition atinge avaliação de 78 mil milhões de dólares; OpenAI recua em captação</a></div>
+        <div class="card-meta"><span class="source-badge">Best Productivity Resources</span><span class="date-badge">6 Dez 2026</span></div>
+        <p class="card-summary">A Cognition, startup de programação com IA, atingiu uma avaliação de 78 mil milhões de dólares, tornando-se uma das maiores do setor. Em contraste, a OpenAI terá reduzido as suas ambições de captação de capital face a dúvidas crescentes dos investidores.</p>
+      </div>
     </div>
   </section>
 
-  <!-- CHINA -->
-  <section class="region region-cn">
+  <section class="region">
     <div class="region-header">
-      <span class="flag">🇨🇳</span>
+      <span class="flag">&#127464;&#127475;</span>
       <h2>China</h2>
+      <span class="count">3 notícias</span>
     </div>
     <div class="news-list">
-
-      <article class="card">
-        <div class="card-title">
-          <a href="http://english.scio.gov.cn/m/pressroom/2026-12/03/content_118798991.html" target="_blank" rel="noopener">
-            Indústria central de IA na China ultrapassa 1,2 biliões de yuan
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">SCIO / MIIT</span>
-          <span class="card-date">3 dez 2026</span>
-        </div>
-        <p class="card-summary">Responsável do MIIT anunciou que a indústria central de IA na China superou 1,2 biliões de yuan. A penetração da IA nos setores industriais-chave ultrapassa 80%, segundo dados da NDRC, com mais de 6.600 empresas no setor.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://web.matrixnews.in/news/4ad22usdn7dkc/chinas-2026-artificial-intelligence-conference-opens-in-chengdu" target="_blank" rel="noopener">
-            Conferência Nacional de IA 2026 abre em Chengdu a 5 de dezembro
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">Matrix News</span>
-          <span class="card-date">5 dez 2026</span>
-        </div>
-        <p class="card-summary">A Conferência Nacional de Inteligência Artificial de 2026 abriu em Chengdu a 5 de dezembro, reunindo líderes da indústria, investigadores e responsáveis governamentais para debater o plano "IA Plus" do 15.º Plano Quinquenal (2026–2030).</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="http://en.people.cn/n3/2026/1201/c90000-20524997.html" target="_blank" rel="noopener">
-            China acelera transição da IA de fase piloto para aplicação em larga escala
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">People's Daily</span>
-          <span class="card-date">1 dez 2026</span>
-        </div>
-        <p class="card-summary">As autoridades chinesas anunciaram que a IA evoluiu de projetos-piloto para uma fase de aplicação generalizada, com agentes autónomos já usados em compras, serviços de saúde e logística. Estão em desenvolvimento mais de 400 modelos de robôs humanoides.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <a href="https://voiceofcontext.substack.com/p/chinas-ai-divergence-in-2026-cost" target="_blank" rel="noopener">
-            Chips domésticos: MiniMax e CXMT apostam em modelos para hardware Huawei
-          </a>
-        </div>
-        <div class="card-meta">
-          <span class="badge">SCMP / Substack</span>
-          <span class="card-date">dez 2026</span>
-        </div>
-        <p class="card-summary">As ações da MiniMax dispararam após o lançamento de um modelo de IA otimizado para chips Huawei e outros processadores domésticos. A CXMT aposta no design de chips de IA nacionais face ao aperto das restrições de exportação dos EUA.</p>
-      </article>
-
+      <div class="card">
+        <div class="card-title"><a href="http://english.scio.gov.cn/m/pressroom/2026-12/03/content_118798991.html" target="_blank" rel="noopener">Indústria core de IA na China ultrapassa 1,2 biliões de yuan com mais de 6.600 empresas</a></div>
+        <div class="card-meta"><span class="source-badge">State Council Info Office</span><span class="date-badge">3 Dez 2026</span></div>
+        <p class="card-summary">Responsável do Ministério da Indústria declarou na conferência AI Plus (Pequim) que a indústria core de IA na China ultrapassou 1,2 biliões de yuan, com mais de 6.600 empresas no setor e mais de 400 modelos de robots humanoides desenvolvidos.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://web.matrixnews.in/news/4ad22usdn7dkc/chinas-2026-artificial-intelligence-conference-opens-in-chengdu" target="_blank" rel="noopener">Conferência Nacional de IA 2026 abre em Chengdu com foco na aplicação setorial</a></div>
+        <div class="card-meta"><span class="source-badge">Matrix News</span><span class="date-badge">5 Dez 2026</span></div>
+        <p class="card-summary">A Conferência Chinesa de Inteligência Artificial 2026 abriu a 5 de dezembro em Chengdu. O evento concentrou-se na transição da IA de projetos-piloto para implementação setorial alargada, em linha com o 15.º Plano Quinquenal do governo chinês.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><a href="https://www.bloomberg.com/news/articles/2026-10-14/apple-prepares-to-debut-first-ai-features-in-china-in-december" target="_blank" rel="noopener">Apple Intelligence chega à China em dezembro com iOS 27.3</a></div>
+        <div class="card-meta"><span class="source-badge">Bloomberg</span><span class="date-badge">Dez 2026</span></div>
+        <p class="card-summary">A Apple prepara-se para lançar as primeiras funcionalidades de IA Apple Intelligence na China continental em dezembro de 2026 com o iOS 27.3, marcando a entrada oficial da IA da Apple no maior mercado de smartphones do mundo.</p>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>
-    Atualizado automaticamente por <strong>Claude</strong> &nbsp;·&nbsp;
-    Dashboard de <a href="https://github.com/luisalmeidapt-arch/ai-news-dashboard" target="_blank" rel="noopener">IA &amp; Transformação Digital</a>
-    &nbsp;·&nbsp; 7 de dezembro de 2026
-  </p>
+  <p>Dashboard de notícias sobre IA &amp; Transformação Digital</p>
+  <span>&#129302; Atualizado automaticamente por Claude</span>
 </footer>
 
 </body>
